@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LanaShop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffd700;
+}
+
+/* PAGE */
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* BERANDA */
+
+#beranda{
+    background-image:url("Screenshot_2026-06-09-20-02-15-433_com.google.android.googlequicksearchbox-edit.jpg");
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    position:relative;
+}
+
+#beranda::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    color:white;
+    text-align:center;
+    padding:120px 30px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* PRODUK */
+
+#produk{
+    padding:60px;
+}
+
+#produk h1{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.produk-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.harga{
+    color:#2575fc;
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.btn{
+    background:#2575fc;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0d5be1;
+}
+
+/* KONTAK */
+
+#kontak{
+    padding:80px 20px;
+}
+
+.kontak-box{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.kontak-box h1{
+    margin-bottom:20px;
+}
+
+.kontak-box p{
+    font-size:18px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LanaShop</div>
+
+    <nav>
+        <a onclick="showPage('beranda')">Beranda</a>
+        <a onclick="showPage('produk')">Produk</a>
+        <a onclick="showPage('kontak')">Kontak</a>
+    </nav>
+</header>
+
+<!-- BERANDA -->
+
+<section id="beranda" class="page active">
+
+<div class="hero">
+
+<h1>Selamat Datang di LanaShop</h1>
+
+<p>
+LanaShop adalah toko online yang menyediakan berbagai produk fashion dan kebutuhan sehari-hari dengan kualitas terbaik dan harga terjangkau.
+Kami berkomitmen memberikan pengalaman belanja yang mudah, aman, dan nyaman bagi seluruh pelanggan.
+Dengan berbagai pilihan produk yang terus diperbarui, LanaShop hadir sebagai solusi belanja modern yang dapat diakses kapan saja dan di mana saja.
+</p>
+
+</div>
+
+</section>
+
+<!-- PRODUK -->
+
+<section id="produk" class="page">
+
+<h1>Produk Kami</h1>
+
+<div class="produk-container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800">
+<div class="card-content">
+<h3>Headset Gaming</h3>
+<p class="harga">Rp299.000</p>
+<button class="btn" onclick="showPage('kontak')">
+Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800">
+<div class="card-content">
+<h3>Smartwatch</h3>
+<p class="harga">Rp499.000</p>
+<button class="btn" onclick="showPage('kontak')">
+Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800">
+<div class="card-content">
+<h3>Sepatu Sport</h3>
+<p class="harga">Rp399.000</p>
+<button class="btn" onclick="showPage('kontak')">
+Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800">
+<div class="card-content">
+<h3>Tas Premium</h3>
+<p class="harga">Rp249.000</p>
+<button class="btn" onclick="showPage('kontak')">
+Beli Sekarang
+</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- KONTAK -->
+
+<section id="kontak" class="page">
+
+<div class="kontak-box">
+
+<h1>Hubungi Kami</h1>
+
+<p><b>Nomor HP:</b><br>0895402793662</p>
+
+<p><b>Email:</b><br>maulanaadzz257@gmail.com</p>
+
+<p style="margin-top:25px;">
+Silakan hubungi kami untuk melakukan pemesanan atau menanyakan informasi produk.
+</p>
+
+</div>
+
+</section>
+
+<script>
+function showPage(pageId){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(pageId).classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+</script>
+
+</body>
+</html>
